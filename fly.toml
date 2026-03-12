@@ -1,0 +1,24 @@
+app = "shopify-eu-compliance"
+primary_region = "ams"  # Amsterdam — EU data residency matters for GDPR
+
+[build]
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3000"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 1  # Keep 1 alive for cron + webhook reliability
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 50
+    soft_limit = 40
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
